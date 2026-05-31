@@ -1,0 +1,888 @@
+
+LAPORAN
+SEMINAR TEMATIK/INFORMATIC CAPSTONE PROJECT
+Semester Ganjil TA. 2025/2026
+
+IMPLEMENTASI SISTEM MANAJEMEN AKSES PENGUNJUNG DAN DIGITALISASI KATALOG PAMERAN PADA EVENT BBQ RIDE BANDUNG BERBASIS PLATFORM WEB DAN MOBILE
+
+Dosen Pembimbing: Rr Hajar Puji Sejati, S.T., M.Kom. 
+
+
+AULIA RUMI SIREGAR5230411022 
+
+
+
+
+PROGRAM STUDI INFORMATIKA
+FAKULTAS SAINS & TEKNOLOGI 
+UNIVERSITAS TEKNOLOGI YOGYAKARTA
+YOGYAKARTA
+2026
+
+
+LEMBAR PENGESAHAN
+
+
+
+LAPORAN SEMINAR TEMATIK/INFORMATIC CAPSTONE PROJECT
+Semester Ganjil TA. 2025/2026
+
+IMPLEMENTASI SISTEM MANAJEMEN AKSES PENGUNJUNG DAN DIGITALISASI KATALOG PAMERAN PADA EVENT BBQ RIDE BANDUNG BERBASIS PLATFORM WEB DAN MOBILE
+
+
+
+
+
+Laporan ini telah disahkan oleh pembimbing
+pada tanggal …………………..
+
+
+
+
+
+
+Dosen pembimbing
+
+
+
+
+
+
+Rr Hajar Puji Sejati, S.T., M.Kom.
+<<NPP>>
+
+
+KATA PENGANTAR
+Puji syukur penulis panjatkan ke hadirat Allah SWT atas segala rahmat-Nya, sehingga proyek utama informatika ini dapat berjalan hingga tahap ini. Proyek ini penulis kembangkan untuk membawa perubahan digital pada operasional event otomotif, khususnya melalui penggabungan platform web berbasis Laravel dan aplikasi mobile berbasis Flutter. Fokus utama penulis bukan sekadar membuat aplikasi pendataan biasa, melainkan menghadirkan sistem yang lebih “pintar” melalui fitur Smart Crowd Control.
+
+Dengan bantuan teknologi QR Code, sistem ini mampu memantau arus masuk dan keluar pengunjung secara langsung (real-time). Tujuannya adalah agar akses masuk dapat dibatasi secara otomatis ketika kapasitas lokasi pameran telah mencapai batas maksimal, sehingga keamanan dan kenyamanan selama acara tetap terjaga. Selain itu, penulis juga menghadirkan fitur Katalog Digital agar karya-karya motor kustom yang dipamerkan dapat terdokumentasi dengan baik serta informasinya dapat diakses oleh pengunjung secara lebih interaktif. Dalam proses pengembangannya, penulis menerapkan metode Rapid Application Development (RAD) agar aplikasi ini dapat dikembangkan dengan cepat dan tepat sasaran.
+
+Penyusunan dan pengembangan proyek utama informatika ini tentu tidak terlepas dari dukungan, bimbingan, serta doa dari berbagai pihak. Oleh karena itu, dengan penuh rasa hormat penulis ingin menyampaikan terima kasih yang sebesar-besarnya kepada:
+
+Bapak Dr. Bambang Moertono S., M.M., Akt., CA., selaku Rektor Universitas Teknologi Yogyakarta. 
+Ibu Prof. Dr. Ar. Endy Marlina, S.T., M.T., IAI., selaku Dekan Fakultas Sains dan Teknologi. 
+Bapak Dr. Donny Avianto, M.T., selaku Ketua Program Studi Informatika. 
+Ibu Anna Dina Kalifia, S.Kom., M.Cs., selaku Dosen Pembimbing Akademik atas arahan selama masa perkuliahan. 
+Ibu Rr. Hajar Puji Sejati, S.T., M.Kom., selaku Dosen Pembimbing Proyek Utama Informatika. 
+Kedua orang tua tercinta yang selalu memberikan dukungan moral serta doa yang tiada henti dalam menyelesaikan proyek ini. 
+Seluruh teman-teman seperjuangan yang telah memberikan semangat, bantuan, dan dukungan selama proses pengerjaan.
+ABSTRAK
+Acara otomotif besar seperti BBQ Ride Bandung sering kali menghadapi berbagai tantangan yang rumit dalam mengatur arus pengunjung dan keterbatasan media informasi fisik untuk menampilkan katalog pameran. Metode verifikasi tiket yang masih menggunakan cara tradisional berisiko menyebabkan antrean yang sangat panjang di pintu masuk, yang sekaligus menyulitkan penyelenggara dalam mengawasi kapasitas area secara real-time. Untuk mengatasi masalah ini, penelitian ini merancang dan menerapkan Sistem Manajemen Akses Pengunjung serta Digitalisasi Katalog Pameran yang berbasis pada ekosistem multi-platform. Sistem ini mengintegrasikan framework Laravel di sisi backend untuk pengelolaan data, serta framework Flutter untuk aplikasi mobile yang digunakan oleh petugas dan pengunjung, dengan memanfaatkan arsitektur REST API untuk sinkronisasi data antar platform secara dinamis. Salah satu fitur utama sistem ini adalah penerapan mekanisme Smart Crowd Control berbasis pemindaian QR Code, yang dipadukan dengan logika otomatis untuk indikator status kapasitas (Aman, Padat, dan Overload) guna mencegah kelebihan pengunjung di lokasi acara. Selain itu, sistem juga menyajikan katalog pameran digital yang terstruktur berdasar kategori objek pameran, sehingga pengunjung dapat dengan mudah menjelajahi spesifikasi teknis kendaraan secara mandiri. Desain basis data sistem ini dilakukan secara optimal dengan menggunakan hubungan foreign key constraints yang ketat untuk memastikan integritas data antar entitas pengguna, tiket, dan katalog. Berdasarkan hasil pengujian menyeluruh yang dilakukan dengan metode Black Box Testing, semua fungsi sistem pada modul web dan mobile terbukti beroperasi dengan tepat, memiliki responsivitas yang tinggi, serta mampu mengelola arus data transaksi dengan stabil. Penerapan sistem ini berhasil meningkatkan efisiensi operasional pengelolaan pintu masuk, mempermudah pengawasan manajerial bagi panitia melalui visualisasi data, serta memberikan pengalaman digital yang lebih interaktif dan profesional bagi para pengunjung.
+Kata Kunci: BBQ Ride, Laravel, Flutter, QR Code, Smart Crowd Control, Katalog Digital, Integritas Data.
+DAFTAR ISI
+
+SAMPUL
+LEMBAR PENGESAHAN1
+KATA PENGANTAR2
+ABSTRAK3
+DAFTAR ISI4
+DAFTAR GAMBAR6
+DAFTAR TABEL7
+BAB I8
+PENDAHULUAN8
+1.1.  Latar Belakang8
+1.2. Rumusan Masalah9
+1.3. Ruang Lingkup10
+1.4. Tujuan dan Manfaat11
+1.5. Sistematika12
+BAB II13
+TINJAUAN PUSTAKA DAN TEORI13
+2.1. Tinjauan Pustaka13
+2.2. Teori15
+BAB III18
+METODE PENELITIAN18
+3.1. Kerangka  Penelitian18
+3.2. Data Penelitian19
+3.2.1. Sumber Data20
+3.2.2. Cara mendapatkan data21
+3.2.3. Waktu pengumpulan data21
+3.3. Arsitektur Model21
+3.4. Analisis dan Perancangan22
+3.4.1. Kebutuhan fungsional22
+3.4.2. Kebutuhan non fungsional23
+3.4.3. Perancangan Konseptual Dan Fisik Sesuai Topik24
+3.4.4 Justifikasi Eksklusi Tabel Sistem Pendukung27
+BAB IV29
+PRODUK29
+4.1. Hasil29
+4.2. Pembahasan Hasil32
+4.3. Pengembangan ke Tugas Akhir36
+BAB V37
+SIMPULAN37
+DAFTAR PUSTAKA38
+Lampiran39
+
+DAFTAR GAMBAR
+
+Gambar 3.2 Arsitektur Model Sistem Web dan Mobile22
+Gambar 3.3 Flowchart Validasi dan Crowd Control25
+Gambar 3.4 Diagram Hubungan Entitas (ERD) - Database db_bbqride27
+Gambar 3.5 Use Case Diagram – Sistem BBQ Ride27
+Gambar 4.1 Implementasi Dashboard Utama Administrator30
+Gambar 4.2 Visualisasi Monitoring Massa (Status Aman)30
+Gambar 4.3 Implementasi Halaman Login Aplikasi Mobile31
+Gambar 4.4 Implementasi Antarmuka Katalog Digital31
+Gambar 4.5 Proses Validasi dan Pemindaian Tiket (Access Granted)31
+Gambar 4.6 Visualisasi Monitoring Massa (Status Overload)33
+
+
+DAFTAR TABEL
+
+Tabel 2.1 Sumber Pustaka Primer13
+Tabel 3.1 sumber Data19
+Tabel 3.2 Spesifikasi Sumber Data Penelitian19
+Tabel 4.1 Hasil Pengujian Fungsionalitas Black Box33
+
+
+BAB I 
+PENDAHULUAN
+
+1.1.  Latar Belakang
+      Festival BBQ Ride Bandung telah berkembang menjadi barometer kustom kulture nasional yang mempertemukan para antusias otomotif, builder, dan pelaku industri kreatif dalam skala masif. Pertumbuhan pengunjung yang terus meningkat menghadirkan tantangan operasional yang kompleks, terutama dalam menjaga kenyamanan dan estetika acara. Oleh karena itu, diperlukan dukungan infrastruktur teknologi informasi yang mampu mengelola dinamika lapangan agar pengalaman pengunjung tetap optimal tanpa terganggu oleh kendala teknis. 
+Urgensi pengembangan sistem ini berfokus pada sinkronisasi data pintu masuk (gate) dan kapasitas ruangan secara instan. Pengelolaan konvensional saat ini membuat panitia kehilangan visibilitas real-time terhadap kepadatan massa, yang berisiko menciptakan celah keamanan di area venue. Dengan implementasi Smart Crowd Control berbasis QR Code, tiket tidak lagi sekadar alat verifikasi identitas, melainkan berfungsi sebagai sensor data aktif untuk menyeimbangkan beban kapasitas secara otomatis demi menjaga keselamatan peserta. 
+Selain aspek keamanan, sistem ini bertujuan mendigitalisasi informasi karya guna mengatasi keterbatasan media informasi fisik yang seringkali sulit diakses saat kondisi ramai. Melalui fitur Katalog Digital, pengunjung dapat memindai QR Code untuk mengeksplorasi spesifikasi dan narasi historis setiap kendaraan secara mandiri dan interaktif. Langkah ini tidak hanya memberikan pengalaman yang lebih mendalam bagi publik, tetapi juga menjadi media pengarsipan digital bagi penyelenggara untuk mendokumentasikan seluruh aset kreatif secara terstruktur sebagai referensi komunitas di masa depan. 
+Secara keseluruhan, integrasi teknologi Web dan Mobile ini hadir sebagai solusi komprehensif untuk menjawab tantangan operasional pada event BBQ Ride Bandung. Melalui penggabungan sistem manajemen akses yang responsif dan penyediaan platform informasi yang modern, diharapkan tercipta ekosistem acara yang tidak hanya aman secara teknis, tetapi juga adaptif terhadap perkembangan teknologi industri kreatif. Implementasi sistem ini diharapkan menjadi standar baru dalam pengelolaan acara subkultur otomotif, di mana data real-time dan kenyamanan pengunjung menjadi prioritas utama guna mendukung keberlanjutan komunitas di masa yang akan datang.
+
+1.2. Rumusan Masalah 
+Berdasarkan analisis terhadap alur operasional di lapangan pada event BBQ Ride Bandung, ditemukan beberapa permasalahan utama sebagai berikut: 
+Inefisiensi Validasi Akses dan Penumpukan Antrean: Mekanisme verifikasi tiket yang masih bersifat konvensional mengakibatkan proses validasi di pintu masuk berjalan lambat, sehingga memicu penumpukan antrean pengunjung yang tidak teratur dan menghambat kelancaran akses masuk. 
+Risiko Keamanan Akibat Ketiadaan Pantauan Kapasitas Real-Time: Tidak tersedianya sistem yang mampu memantau jumlah pengunjung di dalam lokasi secara instan menyulitkan panitia dalam mengontrol kepadatan massa, yang berpotensi melanggar standar keamanan dan daya tampung maksimal venue (overcapacity). 
+Terhambatnya Edukasi dan Pengarsipan Data Karya Pameran: Penggunaan media informasi fisik yang terbatas ruangnya membuat spesifikasi teknis dan nilai historis karya otomotif sulit diakses pengunjung saat kondisi ramai, serta tidak adanya dokumentasi digital sistematis yang dapat digunakan sebagai aset evaluasi pasca-acara. 
+
+
+
+
+1.3. Ruang Lingkup 
+Untuk menjaga fokus penelitian agar tetap sesuai dengan target pengembangan, ditetapkan batasan masalah sebagai berikut:
+Pembatasan Manajemen Tiket: Sistem ini berfokus pada verifikasi akses masuk dan keluar (check-in/out) tanpa menyertakan modul untuk pembayaran (payment gateway).
+Pembatasan Kendali Massa: Sistem otomatis mengendalikan akses masuk bergantung pada batas kapasitas yang telah ditetapkan oleh Administrator melalui backend.
+Pembatasan Katalog Digital: Sistem hanya menampilkan informasi visual serta spesifikasi teknis dari produk otomotif tanpa menyediakan fitur untuk transaksi jual-beli.
+Hak Akses Administrator (Web): Berwenang dalam mengelola data utama, menetapkan batas kapasitas lokasi, dan melacak statistik pengunjung secara keseluruhan.
+Hak Akses Panitia Gate (Mobile): Bertanggung jawab untuk memverifikasi tiket pengunjung secara langsung di lokasi dengan memanfaatkan pemindaian QR Code.
+Hak Akses Pengunjung (Mobile): Hanya diizinkan untuk melihat tiket digital pribadi dan menjelajahi daftar katalog pameran.
+Spesifikasi Teknologi: Sistem dibangun menggunakan Framework Laravel untuk backend, Flutter untuk aplikasi mobile di Android, dan REST API sebagai media komunikasi data.
+Spesifikasi Data: Pengembangan dihasilkan melalui data profil pengunjung simulasi dan menggunakan dokumentasi nyata kendaraan dari acara BBQ Ride Bandung.
+Lingkup Pengujian: Proses pengujian sistem dilakukan dalam lingkungan simulasi yang terkontrol selama periode semester yang berjalan sesuai dengan kalender akademik.
+
+1.4. Tujuan dan Manfaat
+Tujuan Penelitian ini memiliki tujuan untuk merancang dan menciptakan sistem yang mampu:
+Pengembangan Validasi Akses: Menciptakan sistem validasi akses yang berbasis QR Code untuk mempercepat proses masuk dan mengurangi antrean pengunjung.
+Implementasi Smart Crowd Control: Menerapkan fitur Smart Crowd Control secara langsung untuk memastikan standar keamanan kapasitas tempat acara.
+Digitalisasi Katalog Pameran: Mengubah katalog pameran menjadi format digital sebagai alat informasi interaktif yang menawarkan penjelasan karya secara menyeluruh.
+Pembangunan Manajemen Data: Mengembangkan sistem manajemen data terintegrasi untuk mempermudah tugas administrasi, pengumpulan data, dan penyimpanan digital bagi penyelenggara.
+Manfaat Penelitian
+Bagi Penyelenggara: Membantu dalam pengelolaan kerumunan secara efisien, memberikan pengawasan terhadap kemungkinan kelebihan kapasitas, serta mempermudah pengolahan data setelah acara berlangsung.
+Bagi Pengunjung: Menyediakan pengalaman masuk yang lebih nyaman tanpa perlu validasi manual yang lambat dan meningkatkan pengalaman pembelajaran melalui akses ke katalog digital yang mudah digunakan.
+Bagi Komunitas & Builder: Menjadi platform apresiasi digital agar karya-karya dapat terdokumentasi dengan baik dan memperkuat citra budaya yang adaptif terhadap perkembangan teknologi.
+Bagi Peneliti: Menjadi alat untuk menerapkan pengetahuan dalam rekayasa perangkat lunak multi-platform menggunakan Laravel dan Flutter, serta mengasah kemampuan dalam analisis solusi teknologi.
+1.5. Sistematika
+Sistematika penulisan laporan proyek utama informatika ini disusun secara sistematis yang terbagi ke dalam lima bab utama sebagai berikut:
+BAB I: PENDAHULUAN Bab ini menguraikan fondasi dasar penelitian yang meliputi latar belakang masalah mengenai operasional event BBQ Ride Bandung, rumusan masalah, batasan masalah (ruang lingkup), tujuan dan manfaat penelitian, serta sistematika penulisan laporan. 
+BAB II: TINJAUAN PUSTAKA DAN TEORI Bab ini berisi tinjauan pustaka dan teori-teori dasar yang menjadi acuan dalam pengembangan sistem. Pembahasan mencakup konsep manajemen event, teknologi QR Code, serta penjelasan mengenai tools pengembangan yang digunakan yaitu Framework Laravel untuk backend, Flutter untuk aplikasi mobile, serta metode pengembangan RAD. 
+BAB III: METODE PENELITIAN Bab ini memaparkan tahap kerangka penelitian, sumber data, dan teknik pengumpulan data. Selain itu, bab ini menjelaskan perancangan teknis yang meliputi arsitektur model sistem, analisis kebutuhan fungsional dan non-fungsional, serta perancangan konseptual dan fisik yang mencakup flowchart alur, use case diagram, serta Entity Relationship Diagram (ERD). 
+BAB IV: PRODUK Bab ini berisi penjelasan mengenai implementasi dari rancangan ke dalam kode program sesungguhnya pada platform web dashboard dan aplikasi mobile. Selain itu, bab ini juga memaparkan pembahasan hasil pengujian sistem menggunakan metode Black Box serta pengujian integrasi untuk memastikan fitur Smart Crowd Control dan katalog digital berjalan sesuai dengan fungsionalitas yang diharapkan. 
+BAB V: SIMPULAN Bab terakhir ini berisi kesimpulan dari seluruh rangkaian penelitian dan pengembangan sistem yang telah dilakukan. Bab ini juga memberikan saran-saran yang diperlukan untuk pengembangan sistem lebih lanjut di masa yang akan datang.
+
+BAB II 
+TINJAUAN PUSTAKA DAN TEORI 
+
+2.1. Tinjauan Pustaka
+Dalam menyusun sistem ini, penulis melakukan studi banding terhadap beberapa penelitian terdahulu untuk memastikan bahwa solusi yang penulis tawarkan memiliki nilai lebih. Berdasarkan pengamatan penulis, banyak sistem pendaftaran atau manajemen acara sebelumnya yang hanya fokus pada proses pendataan di awal.
+Perbedaan utama proyek ini dengan penelitian sebelumnya terletak pada integrasi sistem secara real-time. Jika penelitian terdahulu umumnya berhenti pada tahap pendaftaran, proyek ini melangkah lebih jauh dengan menghadirkan fungsi kendali massa (Crowd Control) dan media informasi interaktif (Katalog Digital) yang saling terhubung dalam satu ekosistem web dan mobile.
+
+Tabel 2. 1 Sumber Pustaka Primer
+No
+Judul
+Penulis dan Tahun
+Fitur
+Hasil/ Kesimpulan
+1
+Implementasi Teknologi Quick Response Code Dalam Sistem E-Ticketing Pada Event Organizer
+Shousyade Almadina, dkk. (2025)
+Implementasi QR Code untuk check-in pengunjung di lokasi acara.
+Efisien mempercepat proses tiket, namun belum dilengkapi pemantauan kapasitas. Usulan: Integrasi tiket QR Code dengan logika Smart Crowd Control.
+2
+Sistem Informasi Pendaftaran Seminar Dengan Tiket Berbasis Qr Code
+Nugroho & Supriyono (2019)
+Pendaftaran daring dan pemanfaatan tiket QR Code dengan pemindai webcam sebagai akses masuk acara.
+Sangat efisien untuk validasi akses masuk (91,47%), namun belum memantau kepadatan. Usulan: Melengkapi validasi dengan deteksi kapasitas venue secara real-time.
+3
+Perancangan Sistem Informasi Pemesanan Tiket Konser Dengan Metode Waterfall Berbasis Web
+Afriyandi, dkk. (2025)
+Sistem informasi pemesanan tiket konser berbasis web untuk otomasi transaksi daring.
+Mempermudah transaksi daring, namun tidak ada fitur validasi tiket di lokasi. Usulan: Menambahkan aplikasi mobile untuk pemindaian QR Code.
+4
+Sistem Manajemen Akses dan Digitalisasi Katalog BBQ Ride (Usulan)
+Aulia Rumi Siregar (2026)
+Smart Crowd Control & Digitalisasi Katalog Pameran.
+Menggabungkan manantu masuk dengan edukasi karya dalam satu ekosistem terpadu.
+2.2. Teori
+Uraian teori yang menjadi landasan konseptual dan teknis dalam pengembangan Sistem Manajemen Akses dan Digitalisasi Katalog BBQ Ride ini mencakup beberapa komponen utama sebagai berikut:
+Unified Modeling Language (UML) adalah sebuah bahasa standar yang digunakan dalam rekayasa perangkat lunak untuk memetakan, memvisualisasikan, dan mendokumentasikan artefak dari sebuah sistem berbasis objek. Pemahaman terhadap aturan dalam setiap diagram UML sangat penting bagi seorang analis dalam mengembangkan sebuah sistem informasi yang terstruktur. Dalam penelitian ini, diagram UML yang digunakan difokuskan pada Use Case Diagram untuk menggambarkan interaksi fungsionalitas antara aktor (Admin, Petugas, Pengunjung) dengan sistem, serta Activity Diagram atau Flowchart untuk memodelkan urutan alur kerja dan aktivitas logika proses bisnis di lapangan.[1]
+Entity Relationship Diagram (ERD) merupakan sebuah metode dan alat utama yang digunakan untuk menunjukkan hubungan antar objek data atau entitas yang terjadi di dalam suatu model sistem basis data relasional. Pemodelan konseptual melalui ERD membantu arsitek sistem dalam mengatur data proyek ke dalam entitas-entitas terstruktur, menentukan atribut, serta menjelaskan hubungan (relationship) antar entitas melalui aturan Primary Key dan Foreign Key constraints. Proses ini memastikan seorang analis dapat membuat struktur database yang optimal, menjaga integritas data, serta memudahkan proses penyimpanan dan pemanggilan data.[2]
+Laravel merupakan framework web berbasis bahasa pemrograman PHP yang bersifat open-source dengan mengadopsi pola arsitektur Model-View-Controller (MVC). Framework ini dipilih karena menyediakan infrastruktur pengodean yang singkat, aman, dan mudah dipahami untuk membangun sistem backend berskala modern. Dalam ekosistem multi-platform, backend Laravel difungsikan sebagai penyedia layanan REST API (Representational State Transfer Application Programming Interface). REST API bertindak sebagai jembatan komunikasi data yang aman secara asynchronous, mengirimkan dan menerima data dari aplikasi mobile dalam format JSON (JavaScript Object Notation), serta didukung oleh sistem autentikasi token bawaan.[3]
+Flutter merupakan cross-platform mobile framework yang dikembangkan oleh Google untuk membangun aplikasi seluler berperforma tinggi pada sistem operasi Android dan iOS menggunakan bahasa pemrograman Dart. Keunggulan utama Flutter terletak pada arsitektur komponennya yang berbasis widget serta kemampuan kompilasi dari satu basis kode tunggal (single codebase). Flutter menawarkan mesin rendering internal yang membuat performa visual antarmuka menjadi sangat responsif, cepat, dan dinamis, sehingga sangat ideal digunakan untuk menangani modul aplikasi pemindai (scanner) petugas pintu masuk dan halaman penjelajah informasi bagi pengguna.[4]
+Quick Response (QR) Code merupakan perkembangan dari kode batang (barcode) satu dimensi menjadi matriks kode dua dimensi yang memiliki kapasitas penyimpanan data jauh lebih besar, baik secara horizontal maupun vertikal. QR Code mampu mengirimkan dan menerima respons informasi secara instan saat dipindai oleh kamera perangkat seluler. Dalam sistem manajemen acara, pemindaian QR Code tiket diaplikasikan ke dalam fungsi Smart Crowd Control, yaitu sebuah metode logikal untuk mengontrol, memantau, dan membatasi jumlah akumulasi massa (crowd) secara real-time berdasarkan ambang batas (threshold) kapasitas maksimal lokasi yang telah ditentukan demi menjaga regulasi keamanan acara.[5]
+Rapid Application Development (RAD) adalah model siklus hidup pengembangan sistem perangkat lunak yang menekankan pada kecepatan proses pembangunan aplikasi melalui pendekatan inkremental dan berulang (iterative). Metode RAD sangat mengutamakan efisiensi waktu pengerjaan tanpa mengurangi kualitas produk akhir dengan cara membagi proses ke dalam tiga tahapan utama, yaitu: 
+Requirements Planning (Perencanaan Kebutuhan): Menganalisis kebutuhan fungsional dan non-fungsional sistem.
+RAD Design Workshop (Proses Desain): Menggambar pemodelan diagram sistem, arsitektur database, dan visualisasi antarmuka aplikasi.
+Implementation (Implementasi): Tahap pengodean kode program dan pengujian fungsionalitas perangkat lunak.[6]
+
+Tabel 2.2 Simbol Use Case Diagram
+No
+Simbol
+Nama Simbol
+Keterangan
+1
+
+
+
+
+
+Actor
+Berperan sebagai orang atau sistem lain yang berinteraksi dengan sistem dengan memberikan dan menerima informasi.
+2
+
+
+
+
+Use Case
+Merupakan gambaran aktivitas atau layanan yang disediakan sistem sebagai hasil interaksi antara actor dan sistem.
+3
+
+
+
+
+
+System Boundary
+Adalah batasan yang menunjukkan ruang lingkup sistem dan memisahkan sistem dengan actor yang berada di luar sistem.
+4
+
+
+
+
+
+Generalization Relationship/Pewarisan
+Adalah hubungan pewarisan yang menggambarkan use case khusus sebagai pengembangan dari use case yang lebih umum.
+
+Tabel 2.3 Simbol Activity Diagram
+No
+Simbol
+Nama Simbol
+Keterangan
+1
+
+
+Initial State
+Lingkaran hitam penuh yang menandakan titik awal dimulainya suatu aliran aktivitas dalam sistem.
+2
+
+
+Final State
+Lingkaran ganda dengan pusat hitam yang menandakan titik akhir atau berhentinya seluruh aliran aktivitas.
+3
+
+
+
+
+Activity / Action
+Persegi panjang dengan sudut membulat yang menggambarkan proses eksekusi atau tindakan yang sedang dilakukan.
+4
+
+
+
+Decision Node
+Simbol belah ketupat yang digunakan untuk percabangan kondisi berdasarkan pilihan (Ya / Tidak).
+5
+
+
+
+Fork / Join
+Fork: Memecah satu aliran menjadi aliran paralel.
+Join: Menggabungkan kembali beberapa aliran paralel menjadi satu aliran tunggal.
+6
+
+
+Control Flow
+Garis panah lurus yang menunjukkan arah urutan aliran aktivitas berikutnya.
+
+TABEL SIMBOL ERD
+No
+Simbol
+Nama Simbol
+Keterangan
+1
+
+
+
+
+
+
+Entitas (Entity)
+Merepresentasikan objek atau konsep di dunia nyata yang datanya perlu disimpan di database (contoh: users, tickets).
+2
+
+
+
+
+
+Atribut (Attribute)
+Merepresentasikan karakteristik atau kolom spesifik yang melekat pada suatu entitas (contoh: name, email).
+3
+
+
+
+
+
+
+
+
+
+Atribut Kunci (Primary Key)
+Merepresentasikan identitas unik yang membedakan data (teks di dalamnya diberi garis bawah, contoh: id).
+4
+
+
+
+
+
+Relasi (Relationship)
+Menunjukkan adanya hubungan logis atau keterikatan operasional antara dua entitas.
+5
+
+
+
+
+
+
+Garis Hubung (Link)
+Menghubungkan antara entitas dengan atributnya, atau entitas dengan simbol relasi.
+
+TABEL SIMBOL CLASS DIAGRAM
+No
+Simbol
+Nama Simbol
+Keterangan
+1
+
+
+Kelas (Class)
+Kotak yang dibagi menjadi tiga sekat: atas (nama kelas), tengah (atribut), dan bawah (fungsi/metode).
+2
+
+
+
+
+
+Asosiasi (Association)
+Garis lurus biasa yang menghubungkan dua kelas untuk menunjukkan hubungan struktural yang statis.
+3
+
+
+
+
+
+
+Asosiasi Berarah (Directed)
+Garis panah terbuka yang menandakan navigasi satu arah (kelas asal tahu properti kelas tujuan).
+4
+
+
+
+
+Ketergantungan (Dependency)
+Garis putus-putus berpanah yang menunjukkan perubahan pada satu kelas akan memengaruhi kelas lain.
+
+
+BAB III
+METODE PENELITIAN
+
+3.1. Kerangka  Penelitian 
+Kerangka penelitian ini disusun sebagai panduan sistematis untuk menyelesaikan permasalahan operasional pada event BBQ Ride Bandung. Alur penelitian dimulai dari identifikasi masalah di lapangan, dilanjutkan dengan usulan solusi teknologi, hingga pencapaian hasil akhir yang diharapkan.
+IMPLEMENTASI SISTEM MANAJEMEN AKSES PENGUNJUNG DAN DIGITALISASI KATALOG PAMERAN PADA EVENT BBQ RIDE BANDUNG BERBASIS PLATFORM WEB DAN MOBILEIMPLEMENTASI SISTEM MANAJEMEN AKSES PENGUNJUNG DAN DIGITALISASI KATALOG PAMERAN PADA EVENT BBQ RIDE BANDUNG BERBASIS PLATFORM WEB DAN MOBILE
+IMPLEMENTASI SISTEM MANAJEMEN AKSES PENGUNJUNG DAN DIGITALISASI KATALOG PAMERAN PADA EVENT BBQ RIDE BANDUNG BERBASIS PLATFORM WEB DAN MOBILE
+
+
+IMPLEMENTASI SISTEM MANAJEMEN AKSES PENGUNJUNG DAN DIGITALISASI KATALOG PAMERAN PADA EVENT BBQ RIDE BANDUNG BERBASIS PLATFORM WEB DAN MOBILE
+
+
+
+Tabel 3. 1 sumber Data
+No
+Data 
+Keterangan
+1
+Batas Kapasitas Venue
+
+2
+Alur Validasi Tiket
+
+3
+Atribut Katalog Motor
+
+4
+Data Builder & Bengkel
+
+5
+Luas dan Layout Venue Acara
+
+6
+Prosedur Darurat & Fasilitas P3K
+
+
+3.2. Data Penelitian
+Tabel 3. 2 Spesifikasi Su mber Data Penelitian
+No
+Data 
+Keterangan
+1
+Batas Kapasitas Venue
+Data asli jumlah maksimal pengunjung yang ditetapkan penyelenggara untuk penentuan threshold keamanan.
+2
+Alur Validasi Tiket
+Prosedur validasi tiket dan manajemen antrean di lapangan sebagai acuan logika sistem check-in/out.
+3
+Atribut Katalog Motor
+Spesifikasi teknis kendaraan (mesin, rangka, pengerjaan) dan profil builder untuk pengisian database katalog.
+4
+Data Builder & Bengkel
+Data profil (Nama, Email, ID Tiket) yang digunakan sebagai basis data validasi akses.
+5
+Luas dan Layout Venue Acara
+Data dimensi area serta denah titik lokasi pintu masuk (gate in) dan pintu keluar (gate out) untuk memetakan alur sirkulasi pengunjung.
+6
+Prosedur Darurat & Fasilitas P3K
+Dokumen atau panduan SOP penanganan medis jika sewaktu-waktu terjadi kondisi penumpukan pengunjung di luar kendali.
+
+3.2.1. Sumber Data
+Data dalam penelitian ini diperoleh secara bertahap melalui pendekatan digital dan komunikasi terstruktur kepada pihak penyelenggara BBQ Ride Bandung:
+Pendekatan Media Sosial (Instagram): Tahap awal dilakukan dengan melakukan observasi konten serta menghubungi akun resmi penyelenggara melalui fitur Direct Message (DM) untuk membangun koordinasi awal.
+Wawancara Melalui WhatsApp: Setelah mendapatkan izin, proses pengambilan data dilakukan secara lebih mendalam melalui aplikasi WhatsApp untuk menanyakan detail teknis operasional, kapasitas venue, hingga alur validasi tiket di lapangan.
+
+3.2.2. Cara mendapatkan data
+Data yang terdapat dalam laporan ini diperoleh secara online melalui komunikasi melalui WhatsApp dengan tim panitia BBQ Ride Bandung untuk mengumpulkan informasi penting seperti daftar peserta pameran, rincian produk, dan contoh format tiket yang diterapkan. Pendekatan ini dipilih agar proses pengumpulan dokumen pendukung dan koordinasi terkait kebutuhan fitur aplikasi dapat dilakukan dengan cepat dan efisien meskipun tidak ada pertemuan secara fisik.
+
+3.2.3. Waktu pengumpulan data
+Proses pengumpulan data direncanakan berlangsung selama kurun waktu semester berjalan, mulai dari bulan Maret 2026 hingga Mei 2026, mencakup tahap koordinasi dengan panitia hingga finalisasi data untuk kebutuhan sistem.
+
+3.3. Arsitektur Model 
+   Arsitektur sistem yang dibangun menggunakan pendekatan Client-Server dengan integrasi antar platform yang berpusat pada database bersama. Secara global, sistem ini terdiri dari tiga komponen utama: Sisi Admin (Web), Sisi Pengguna/Panitia (Mobile), dan Server (API & Database).
+Berikut adalah penjelasan alur kerja arsitektur model tersebut:
+Sisi Server (Laravel & MySQL): Berfungsi sebagai pusat kendali data. Server menyediakan REST API yang bertugas sebagai jembatan komunikasi untuk mengirim dan menerima data dalam format JSON antara aplikasi mobile dan database.
+Sisi Administrator (Web Laravel): Digunakan oleh admin untuk mengelola data master, seperti mengunggah data kendaraan untuk katalog, mengatur ambang batas (threshold) kapasitas venue, serta memantau statistik pengunjung secara real-time.
+Sisi Mobile (Flutter):
+Aktor Panitia: Menggunakan fitur pemindaian QR Code yang terhubung ke server untuk memvalidasi tiket masuk dan keluar pengunjung secara instan.
+Aktor Pengunjung: Mengakses katalog digital dan tiket pribadi mereka melalui antarmuka mobile yang mengambil data langsung dari API server.
+Alur Komunikasi: Setiap aktivitas di aplikasi mobile (seperti scan check-in) akan mengirimkan request ke API, kemudian server akan memperbarui jumlah kapasitas di database dan mengirimkan status validasi kembali ke aplikasi panitia.
+
+Gambar 3. 2 Arsitektur Model Sistem Web dan Mobile
+
+3.4. Analisis dan Perancangan 
+3.4.1. Kebutuhan Fungsional
+Kebutuhan fungsional sistem dijabarkan ke dalam tiga aspek utama, yaitu kebutuhan masukan (input), kebutuhan proses, dan kebutuhan luaran (output) sebagai berikut:
+
+3. Kebutuhan luaran Kebutuhan Masukan (Input) 
+Data Validasi: Panitia (melalui aplikasi mobile) melakukan input berupa hasil scan QR Code dari tiket pengunjung untuk proses check-in dan check-out.
+Data Autentikasi: Pengguna (Admin dan Panitia) memasukkan username dan password untuk otorisasi akses sistem.
+
+Kebutuhan Proses
+Proses Validasi Tiket: Sistem mencocokkan kode QR yang di-scan dengan database tiket untuk memastikan keaslian dan status tiket (sudah terpakai atau belum).
+Proses Smart Crowd Control: Sistem secara otomatis menambah (+1) atau mengurangi (-1) jumlah pengunjung aktif di dalam venue setiap kali terjadi check-in atau check-out, lalu membandingkannya dengan threshold maksimal.
+Proses Penarikan Data Katalog: Sistem mengolah request dari aplikasi mobile pengunjung untuk menampilkan daftar dan detail kendaraan secara real-time.
+Kebutuhan Luaran (Output) 
+Status Akses (Mobile Panitia): Notifikasi visual atau suara yang menunjukkan tiket "Valid", "Tidak Valid", atau peringatan "Kapasitas Penuh" (Overcapacity).
+Statistik Real-Time (Web Admin): Dashboard yang menampilkan grafik jumlah pengunjung saat ini dan riwayat jam padat kunjungan.
+Tampilan Katalog (Mobile Pengunjung): Antarmuka interaktif yang menampilkan foto, deskripsi, dan spesifikasi kendaraan pameran.
+3.4.2. Kebutuhan non fungsional 
+Kebutuhan Perangkat Lunak (Software) 
+Sistem Operasi: Microsoft Windows 11 (untuk development) dan OS Android (untuk pengujian mobile app).
+Framework & Bahasa: Laravel (PHP) untuk backend, dan Flutter SDK (Dart) untuk aplikasi mobile.
+Database Management: MySQL terintegrasi menggunakan XAMPP.
+Text Editor/IDE: Visual Studio Code dan Android Studio.
+Kebutuhan Perangkat Keras (Hardware)
+Untuk Pengembangan (Developer): Laptop/PC dengan spesifikasi minimum Prosesor Core i5/Ryzen 5, RAM 8 GB, dan penyimpanan SSD.
+Untuk Implementasi (Pengguna): Smartphone Android (Panitia & Pengunjung) dengan fitur kamera yang berfungsi baik untuk scanning QR.
+Untuk Admin: Komputer/Laptop standar dengan koneksi internet stabil (untuk Admin memantau dashboard web).
+3.4.3. Perancangan Konseptual Dan Fisik Sesuai Topik
+Sistem menerapkan metode logika pemindaian terintegrasi yang mengatur seluruh sirkulasi data pengunjung dari pintu masuk hingga sinkronisasi data ke server pusat. Adapun alur jalannya aktivitas sistem manajemen akses ini dijabarkan melalui tahapan berikut:
+Pembukaan: Panitia menjalankan aplikasi seluler dan menyalakan fitur pemindai (scanner) pada kamera.
+Proses Penerimaan Data: Kamera melakukan pemindaian terhadap QR Code pada tiket pengunjung.
+Pemeriksaan Tiket: Sistem melakukan verifikasi QR Code terhadap data yang tersimpan. Jika tiket dianggap Tidak Valid atau Telah Digunakan, maka sistem akan menunjukkan peringatan “Akses Ditolak” kepada panitia dan proses selesai. Namun, jika tiket dinyatakan Valid, sistem akan melanjutkan ke tahap pemeriksaan kapasitas.
+Pemeriksaan Kapasitas (Batas Maksimal): Sistem menghitung jumlah pengunjung yang hadir di dalam venue (Count Active) dan membandingkan jumlah tersebut dengan batas kapasitas maksimum (Threshold) yang telah ditentukan oleh Admin.
+Pengambilan Keputusan Akses: Jika Count Active < Threshold (Kapasitas aman), sistem akan memberikan notifikasi “Akses Diizinkan”, status tiket pengunjung diubah menjadi ‘Terpakai’, dan jumlah Count Active bertambah (+1). Sebaliknya, jika Count Active = Threshold (Kapasitas telah penuh), sistem akan menunjukkan peringatan “OVERCAPACITY, Tahan Pengunjung” dan pengunjung diminta untuk menunggu hingga ada pengunjung yang keluar (-1).
+Selesai: Catatan pemindaian disimpan dalam database.
+
+
+Gambar 3. 3 Flowchart Validasi dan Crowd Control
+
+Desain fisik menjelaskan pemasangan tabel-tabel utama dalam MySQL yang bertanggung jawab atas penyimpanan serta pengelolaan semua data operasional acara secara terintegrasi. Struktur dari database ini mencakup:
+1) Tabel users
+Tujuan: Menyimpan informasi identitas, kredensial login, dan tingkatan hak akses untuk Admin (pengelola web Laravel) serta Petugas Lapangan (pengguna aplikasi Flutter).
+Atribut Utama: id (PK), name, email, password, created_at, updated_at.
+2) Tabel tickets
+Tujuan: Mengembangkan basis data pengunjung, kode unik pemindaian (QR Code), serta mencatat akuntabilitas petugas lapangan yang melakukan verifikasi tiket masuk.
+Atribut Utama: id (PK), kode_qr (Unique), nama_pengunjung, status (Belum Scan/Dalam Acara), scanned_by (FK ke users), scanned_at, created_at, updated_at.
+3) Tabel katalogs
+Tujuan: Menyimpan detail informasi mengenai karya motor kustom atau produk pameran yang diinput oleh admin untuk ditampilkan pada aplikasi mobile.
+Atribut Utama: id (PK), user_id (FK ke users), category_id (FK ke categories), nama_item, deskripsi, foto, created_at, updated_at.
+4) Tabel categories
+Tujuan: Mendukung prinsip normalisasi data dengan memisahkan daftar pengelompokan pameran (seperti Motor Custom, Apparel, Sparepart) agar katalog lebih terstruktur.
+Atribut Utama: id (PK), nama_kategori, keterangan, created_at, updated_at.
+5) Tabel personal_access_tokens
+Tujuan: Mengelola keamanan autentikasi API (Laravel Sanctum) antara platform mobile (Flutter) dan server web (Laravel) agar pertukaran data tetap aman dan legal.
+Atribut Utama: id (PK), tokenable_id (FK), name, token, abilities, last_used_at.
+
+
+
+
+Gambar 3. 4 Diagram Hubungan Entitas (ERD) - Database db_bbqride
+Admin (Administrator): Merupakan aktor yang memiliki otoritas penuh terhadap sistem melalui dashboard berbasis web Laravel. Admin berkewajiban melakukan autentikasi (login) sebelum dapat mengakses hak manajemen data, yang meliputi pengelolaan data master pengunjung/tiket pameran, pengelolaan data master katalog digital (spesifikasi teknis motor kustom dan apparel), serta melakukan monitoring visual terhadap kepadatan massa (Smart Crowd Control) di lokasi secara real-time.
+Petugas Lapangan: Merupakan aktor yang mengoperasikan aplikasi mobile berbasis Flutter di area pintu masuk venue. Petugas lapangan harus melakukan proses login akun terlebih dahulu untuk mengaktifkan fitur pemindai, kemudian bertanggung jawab penuh dalam melakukan scan QR Code tiket milik pengunjung guna divalidasi kelayakannya oleh sistem pusat.
+Pengunjung: Merupakan aktor end-user yang berinteraksi langsung dengan aplikasi mobile Flutter di area pameran. Pengunjung diberikan akses khusus untuk menggunakan fitur Katalog Digital secara interaktif, sehingga mereka dapat menjelajahi dokumentasi visual dan rincian spesifikasi teknis mendalam dari setiap karya builder otomotif secara mandiri tanpa memerlukan proses autentikasi yang rumit.
+
+
+Gambar 3. 5 Use Case Diagram – Sistem BBQ Ride
+Arsitektur basis data relasional db_bbqride dirancang menggunakan hubungan One-to-Many antar tabel utama untuk mendukung pengelolaan sistem secara terstruktur dan terintegrasi. Tabel users berperan sebagai entitas utama yang memiliki relasi dengan tabel tickets guna mencatat riwayat pemindaian tiket oleh petugas. Selain itu, tabel users juga terhubung dengan tabel katalogs untuk mendata item pameran yang dikelola oleh administrator. Selanjutnya, tabel categories memiliki hubungan dengan tabel katalogs untuk mengelompokkan jenis kendaraan kustom maupun apparel sehingga proses pengelolaan data menjadi lebih terorganisir. Di sisi keamanan sistem, tabel personal_access_tokens digunakan untuk mengelola token autentikasi sebagai mekanisme komunikasi aman antara aplikasi mobile berbasis Flutter dengan server backend Laravel.
+
+
+Activity Diagram Smart Crowd Control dan Validasi Tiket
+Alur proses dimulai saat pengunjung menunjukkan kode QR tiket mereka di pintu masuk, yang kemudian dipindai oleh petugas menggunakan aplikasi mobile Flutter. Data yang diperoleh dari pemindaian dikirim ke server backend Laravel melalui REST API untuk diperiksa keasliannya. Jika sistem menemukan tiket yang tidak valid, aplikasi akan segera menampilkan pesan kesalahan. Namun, jika tiket tersebut valid, server akan secara otomatis mengecek status kepadatan lokasi saat itu berdasarkan ambang batas kuota maksimum. Jika lokasi dinyatakan penuh, petugas akan meminta pengunjung untuk mengantre, sedangkan jika masih tersedia kapasitas, kuota pengunjung yang terdaftar dalam database akan bertambah (+1), status tiket akan berubah menjadi digunakan, dan aplikasi petugas akan menampilkan indikator hijau sebagai tanda bahwa akses masuk diterima.
+
+Activity Diagram Akses Katalog Digital
+Aktivitas diawali dari sudut pandang pengunjung yang memilih menu Katalog Digital pada halaman utama aplikasi ponsel mereka. Pilihan tersebut memicu aplikasi Flutter untuk mengirimkan permintaan (request GET) data menuju server melalui jalur REST API. Sistem backend Laravel kemudian menerima permintaan tersebut, mengeksekusi perintah query ke dalam database, dan membungkus kumpulan data spesifikasi teknis beserta dokumentasi visual motor kustom ke dalam format JSON untuk dikirimkan kembali ke aplikasi. Setelah data di-parsing dan ditampilkan pada layar, pengunjung dapat memilih salah satu karya builder pameran secara interaktif untuk membaca detail data teknisnya secara mendalam tanpa perlu menggunakan selebaran cetak fisik lagi.
+
+Gambar 3.6 Flowchart Alur Fitur Katalog Digital
+Berdasarkan Gambar 3.6, alur kerja fitur Katalog Digital dimulai ketika pengunjung mengakses aplikasi mobile Flutter dan memilih menu katalog. Aplikasi kemudian mengirimkan permintaan data (request GET) melalui REST API menuju server backend Laravel. Server menerima permintaan tersebut dan mengeksekusi perintah query untuk mengambil seluruh data spesifikasi serta dokumentasi visual kendaraan kustom dari database MySQL. Kumpulan data tersebut kemudian dibungkus ke dalam format JSON, dikirim kembali ke aplikasi mobile, lalu di-parsing untuk ditampilkan pada layar ponsel pengunjung secara interaktif dan terstruktur sesuai kategori pameran.
+
+
+
+Class Diagram – Sistem BBQ Ride
+Berdasarkan Gambar 3.7, struktur kelas dalam sistem terdiri dari berbagai komponen objek yang saling berinteraksi. Kelas User berfungsi sebagai representasi data pengguna dengan menyediakan metode autentikasi berupa login() dan logout(). Kelas Ticket memiliki hubungan asosiasi dengan kelas User untuk mendukung proses verifikasi tiket oleh petugas di lapangan. Pada saat proses pemindaian dilakukan secara asinkronus, sistem akan memicu fungsi perhitungan kapasitas pada kelas CrowdControlController melalui metode incrementCrowd() dan decrementCrowd(). Sementara itu, kelas Katalog digunakan untuk menyimpan informasi spesifikasi teknis kendaraan pameran yang dikelola oleh User sebagai administrator, serta memiliki hubungan dengan kelas Category guna mempermudah proses pengelompokan data visual ketika diakses melalui aplikasi mobile oleh pengunjung.
+
+
+3.4.4 Justifikasi Eksklusi Tabel Sistem Pendukung
+Pada bagian ini dijelaskan alasan teknis di balik penyederhanaan dokumentasi basis data agar tetap relevan dengan objek kajian utama. Sistem menerapkan kebijakan eksklusi terhadap tabel sistem sebagai berikut:
+Komponen Framework Boilerplate: Tabel-tabel seperti cache, migrasi, dan failed_jobs adalah elemen standar dari framework Laravel yang berfungsi semata-mata sebagai infrastruktur teknis-internal pendukung.
+Automasi Logika Sistem: Tabel ini secara otomatis dikelola oleh sistem untuk kebutuhan operasional backend tanpa mempengaruhi langsung logika bisnis atau fitur utama yang dikembangkan oleh pengembang.
+Prioritas Entitas Inti: Fokus dokumentasi ditujukan hanya pada tabel yang menggambarkan entitas inti dan aliran data utama dalam sistem pengelolaan akses serta digitalisasi katalog BBQ Ride.
+Efektivitas Visualisasi Arsitektur: Pemisahan ini bertujuan untuk menjaga agar visualisasi arsitektur basis data terarah pada solusi fungsional yang telah dibuat, sehingga memudahkan pemahaman keterkaitan antar fitur utama bagi pembaca atau penguji
+
+
+
+BAB IV 
+PRODUK
+4.1. Hasil
+Pada tahap ini, rancangan sistem direalisasikan ke dalam bentuk perangkat lunak yang fungsional. Implementasi dibagi menjadi dua sisi utama, yaitu Dashboard Web untuk administrator dan Aplikasi Mobile untuk petugas lapangan.
+Implementasi Dashboard Monitoring (Laravel)
+Dashboard web dibangun menggunakan framework Laravel dengan tema warna Navy Blue (#1E3A8A) dan Yellow (#FFC500) sesuai identitas visual BBQ Ride. Fokus utama pada halaman ini adalah penyajian data secara real-time.
+Antarmuka Utama: Bagian atas dashboard menampilkan banner selamat datang bagi administrator sebagai indikasi keberhasilan otentikasi sistem.
+Smart Crowd Control Monitoring: Bagian ini menampilkan tiga blok informasi utama yaitu Total Pengunjung, Status Area, dan Kapasitas Maksimal.
+Logika Visualisasi: Sistem menggunakan JavaScript untuk memproses data dari database ke dalam bentuk progress bar. Warna bar akan berubah otomatis dari hijau (Aman), oranye (Padat), hingga merah (Overload) berdasarkan jumlah pengunjung yang berada di lokasi.
+Auto-Refresh: Dashboard dilengkapi fungsi auto-reload setiap 5 detik untuk memastikan data yang ditampilkan selalu sinkron dengan aktivitas di pintu masuk 
+
+Gambar 4. 1 Implementasi Dashboard Utama Administrator
+
+
+Gambar 4. 2 Visualisasi Monitoring Massa (Status Aman)
+
+Implementasi Aplikasi Mobile Scanner (Flutter)
+Aplikasi mobile dikembangkan menggunakan Flutter yang difungsikan sebagai alat input data otomatis bagi sistem crowd control.
+Fitur Scanning QR Code: Petugas gate menggunakan kamera pada aplikasi untuk memindai tiket pengunjung. Proses ini adalah pemicu (trigger) utama perubahan data pada sistem.
+Sinkronisasi Status: Setiap kali pemindaian berhasil, aplikasi mengirimkan perintah ke server untuk memperbarui kolom status pada tabel tikets menjadi 'Dalam Acara'.
+Koneksi API: Integrasi antara aplikasi mobile dan database pusat dilakukan secara asinkronus sehingga data kepadatan di dashboard admin berubah secara instan setelah proses scanning selesai.
+
+
+Gambar 4. 3 Implementasi Halaman Login Aplikasi Mobile
+
+
+Gambar 4. 4 Implementasi Antarmuka Katalog Digital
+
+Gambar 4. 5 Proses Validasi dan Pemindaian Tiket (Access Granted)
+
+4.2. Pembahasan Hasil
+Pengujian dilakukan untuk memastikan seluruh fungsi pada sistem Crowd Control berjalan sesuai rancangan. Metode yang digunakan adalah Black Box Testing untuk menguji fungsionalitas antarmuka dan pengujian integrasi untuk melihat sinkronisasi data.
+Pengujian Fungsionalitas (Black Box)
+Pengujian ini fokus pada kegunaan fitur-fitur utama di Dashboard Admin dan Aplikasi Scanner. Berdasarkan hasil uji coba, diperoleh hasil sebagai berikut:
+Login Administrator: Sistem berhasil melakukan verifikasi akun dan mengarahkan pengguna ke Dashboard Utama.
+Pemindaian QR Code (Flutter): Kamera pada aplikasi mobile berhasil menangkap data ID tiket pengunjung secara akurat.
+Update Database: Status tiket pada database berhasil berubah dari 'Belum Scan' menjadi 'Dalam Acara' secara instan setelah proses pemindaian.
+Akses Katalog: Admin dapat melihat, menambah, dan mengubah data motor kustom pada menu katalog tanpa adanya error sistem.
+
+Pengujian Smart Crowd Control Real-time
+Pengujian ini dilakukan untuk memvalidasi logika perubahan status kepadatan pengunjung di lokasi BBQ Ride. Pengujian dilakukan dengan melakukan scanning bertahap untuk melihat respons dashboard:
+Sinkronisasi Data: Dashboard admin berhasil melakukan auto-refresh setiap 5 detik dan menampilkan jumlah pengunjung terbaru sesuai data di database.
+Logika Status Area: Saat pengunjung berjumlah < 200, status menampilkan "AMAN" dengan indikator warna Hijau.
+Saat pengunjung mencapai 200 - 400, status otomatis berubah menjadi "PADAT" dengan indikator Oranye.
+Saat pengunjung melebihi 400, status berubah menjadi "OVERLOAD" dengan indikator Merah.
+Visualisasi Progress Bar: Bilah kepadatan pada dashboard bergerak secara dinamis sesuai dengan persentase kapasitas maksimal yang telah ditentukan (500 orang).
+
+
+Gambar 4. 6 Visualisasi Monitoring Massa (Status Overload)
+
+Pengujian Integrasi (Mobile-to-Web)
+Pengujian ini bertujuan untuk memastikan sinkronisasi data antara aplikasi Mobile Scanner (Flutter) dan Dashboard Admin (Laravel) berjalan tanpa hambatan.
+Tabel 4. 1 Hasil Pengujian Fungsionalitas Black Box
+No
+Fitur / Skenario Pengujian
+Butir Uji (Input)
+Hasil yang Diharapkan
+Hasil Pengujian
+Status
+1
+Login Petugas (Role Admin)
+Memasukkan email & password akun admin yang valid.
+Sistem berhasil autentikasi dan menampilkan menu Scan Tiket pada aplikasi mobile.
+Sesuai Harapan
+Berhasil
+2
+Login Pengunjung (Role User)
+Memasukkan email & password akun user yang valid.
+Sistem berhasil autentikasi namun menu Scan Tiket disembunyikan (hanya muncul Katalog).
+Sesuai Harapan
+Berhasil
+3
+Login Gagal (Keamanan)
+Memasukkan password yang salah atau akun tidak terdaftar.
+Sistem menampilkan pesan kesalahan "Email atau Password Salah!" dan tetap di halaman login.
+Sesuai Harapan
+Berhasil
+4
+Pemindaian Tiket (Valid)
+Melakukan scan QR Code tiket yang belum pernah digunakan.
+Sistem mengubah status tiket menjadi 'Dalam Acara' dan menampilkan pesan "ACCESS GRANTED".
+Sesuai Harapan
+Berhasil
+5
+Pemindaian Tiket (Duplikat)
+Melakukan scan ulang pada QR Code yang sudah berstatus 'Dalam Acara'.
+Sistem menolak akses dan menampilkan pesan peringatan "Tiket sudah masuk!".
+Sesuai Harapan
+Berhasil
+6
+Digitalisasi Katalog
+Mengakses menu Katalog Motor pada aplikasi mobile.
+Sistem berhasil menarik data dari database Laravel dan menampilkan list motor beserta fotonya.
+Sesuai Harapan
+Berhasil
+7
+Monitoring Crowd Control
+Total pengunjung di dalam area mencapai ambang batas (threshold).
+Grafik pada Dashboard Web secara real-time berubah warna (Hijau ke Merah) sebagai peringatan penuh.
+Sesuai Harapan
+Berhasil
+
+4.3. Pengembangan ke Tugas Akhir
+        Rencana pengembangan sistem di masa mendatang akan difokuskan pada peningkatan fungsionalitas dan interaktivitas aplikasi guna memberikan pengalaman pengguna yang lebih komprehensif, yang mencakup tiga prioritas utama sebagai berikut:
+Implementasi fitur push notification berbasis real-time untuk mendistribusikan informasi jadwal agenda kegiatan secara instan serta penyampaian materi promosi dari para peserta pameran kepada pengunjung secara efektif.
+Pengembangan fitur interaksi pada katalog digital melalui sistem rating dan tanda favorit sebagai instrumen evaluasi untuk memetakan tingkat preferensi serta antusiasme pengunjung terhadap objek pameran secara akurat.
+Integrasi WhatsApp Gateway guna memfasilitasi pengiriman pesan sambutan otomatis (automated greeting) segera setelah proses verifikasi tiket berhasil dilakukan untuk memperkuat keterlibatan pengunjung sekaligus meningkatkan standar layanan informasi digital.
+
+
+BAB V 
+SIMPULAN
+
+Berdasarkan keseluruhan tahapan perencanaan, implementasi, hingga fase pengujian pada Sistem Manajemen Akses Pengunjung serta Digitalisasi Katalog Pameran di Acara BBQ Ride Bandung, beberapa kesimpulan krusial dapat ditarik sebagai tolok ukur utama keberhasilan proyek ini sebagai berikut:
+Penelitian ini telah berhasil menerapkan pendekatan pengembangan perangkat lunak Rapid Application Development (RAD) secara adaptif guna menciptakan ekosistem multi-platform yang kokoh. Sistem ini mengombinasikan backend berbasis framework Laravel (PHP) sebagai pusat pengelolaan data dengan aplikasi mobile client berbasis framework Flutter (Dart) secara asinkronus dan real-time.
+Mekanisme Smart Crowd Control berbasis pemindaian kode matriks dua dimensi (QR Code) pada pintu masuk berhasil diimplementasikan untuk mengotomatisasikan perhitungan jumlah akumulasi pengunjung yang aktif di dalam lokasi. Logika komputasi untuk menghitung penambahan dan pengurangan kuota beroperasi secara presisi dalam membandingkan jumlah massa aktual dengan ambang batas (threshold) kapasitas maksimal tempat, sehingga mampu memberikan visualisasi status kepadatan area (Aman, Padat, dan Overload) dengan tingkat akurasi tinggi pada halaman dashboard administrator.
+Fitur Katalog Digital yang terintegrasi dalam aplikasi mobile berhasil mentransformasikan metode edukasi pameran otomotif konvensional menjadi lebih interaktif dan modern. Baik pengunjung maupun petugas dapat menjelajahi dokumentasi visual kendaraan, identitas pembuat (builder), serta rincian spesifikasi teknis secara mendalam mengenai motor kustom dan apparel di dalam kategori pameran secara langsung melalui smartphone, sehingga berhasil mengeliminasi ketergantungan pada penggunaan media cetak fisik.
+DAFTAR PUSTAKA
+
+[1]L. P. Dewi, “PEMODELAN PROSES BISNIS MENGGUNAKAN ACTIVITY DIAGRAM UML DAN BPMN (STUDI KASUS FRS ONLINE).”
+[2]T. M. Eka Wida Fridayanthie, “RANCANG BANGUN SISTEM INFORMASI PERMINTAAN ATK BERBASIS INTRANET (STUDI KASUS: KEJAKSAAN NEGERI RANGKASBITUNG),” vol. IV, p. 132, 2016, [Online]. Available: https://www.neliti.com/publications/280383/rancang-bangun-sistem-informasi-permintaan-atk-berbasis-intranet-studi-kasus-kej
+[3]R. Indah Melyani and S. Aji, “Pengembangan Sistem Informasi Penggajian Berbasis Web Menggunakan Framework Laravel dengan Metode Agile Software Development,” J. Sist. Inf. Akuntansi), vol. 03, no. 01, 2023, [Online]. Available: http://jurnal.bsi.ac.id/index.php/jasika
+[4]S. Anas Aklani, S. Ladi, J. Gajah Mada, B. Permai, and K. Sekupang, “USAGE OF FLUTTER FRAMEWORK IN DESIGN AND DEVELOP MLEARNING APPLICATION AND ITS EFFECTIVENESS ANALYSIS AMONG WORKERS IN BATAM CITY,” vol. 14, no. 1, pp. 159–176, 2023, [Online]. Available: http://ejurnal.provisi.ac.id/index.php/JTIKP
+[5]M. D. Setiawan, R. Wulanningrum, and D. Swanjaya, “PENERAPAN QR CODE SEBAGAI MEDIA ABSENSI YANG DIDUKUNG WHATSAPP SEBAGAI NOTIFIKASI PEMBAYARAN PADA SIAKAD,” 2021.
+[6]N. Aini, S. A. Wicaksono, and I. Arwani, “Pembangunan Sistem Informasi Perpustakaan Berbasis Web menggunakan Metode Rapid Application Development (RAD) (Studi pada : SMK Negeri 11 Malang),” 2019. [Online]. Available: http://j-ptiik.ub.ac.id
+
+
+Lampiran
+Log book 
+No.
+Tanggal Kegiatan
+Uraian Kegiatan
+Bukti Kegiatan
+
+
+
+
+
+
+
+
+
+
+
+
+
+Produk aplikasi 
+
+
+
+
+
+I. Contoh Halaman Judul 
+
+
+
+
+
+J. Contoh Lembar Pengesahan 
+
+
+Laporan <<Proyek Informatika / Seminar Tematik (pilih salah satu)>> 
+Semester Ganjil 2022
+ 
+APLIKASI SISTEM DETEKSI OSTEOPOROSIS
+MENGGUNAKAN ANALISIS TEKTUR DAN  JARINGAN SARAF TIRUAN
+ 
+ 
+Diajukan oleh 
+NAMA MAHASISWA / NPM 
+ 
+ 
+ 
+Telah disetujui untuk diujikan 
+ 
+ 
+
+Yogyakarta, ........................ 
+ 
+Dosen Pembimbing
+ 
+ 
+ 
+Prof. Dr. Hatake Kakashi, M. Kom. 
+
+
+ 
+ 
+
+
+
+
+K. Contoh Kerangka Penelitian 
+
+SISTEM REKOMENDASI PENYALURAN BANTUAN SOSIAL BAGI WARGA YANG TERDAMPAK PANDEMI COVID 19 MENGGUNAKAN MACHINE LEARNING DAN ANALYTICAL HIERARCHY PROCESS(STUDI KASUS DESA SUKOHARJO, KECAMATAN NGAGLIK, SLEMAN, DIY)SISTEM REKOMENDASI PENYALURAN BANTUAN SOSIAL BAGI WARGA YANG TERDAMPAK PANDEMI COVID 19 MENGGUNAKAN MACHINE LEARNING DAN ANALYTICAL HIERARCHY PROCESS(STUDI KASUS DESA SUKOHARJO, KECAMATAN NGAGLIK, SLEMAN, DIY)
+SISTEM REKOMENDASI PENYALURAN BANTUAN SOSIAL BAGI WARGA YANG TERDAMPAK PANDEMI COVID 19 MENGGUNAKAN MACHINE LEARNING DAN ANALYTICAL HIERARCHY PROCESS
+(STUDI KASUS DESA SUKOHARJO, KECAMATAN NGAGLIK, SLEMAN, DIY)
+
+
+SISTEM REKOMENDASI PENYALURAN BANTUAN SOSIAL BAGI WARGA YANG TERDAMPAK PANDEMI COVID 19 MENGGUNAKAN MACHINE LEARNING DAN ANALYTICAL HIERARCHY PROCESS
+(STUDI KASUS DESA SUKOHARJO, KECAMATAN NGAGLIK, SLEMAN, DIY)
+
+
+
+
+
+L. Contoh Tinjauan Pustaka 
+Konsentrasi : WEM , Teknologi Mobile
+Perbandingan penelitian yang relevan
+No
+Judul
+Penulis (th)
+Teknologi
+
+Tool (bahasa pemrograman, database, dll)
+User
+Fitur
+
+1
+perancangan simulasi
+sistem pendaftaran
+kursus berbasis web
+I Gede Suputra
+Widharma
+(2017)
+web
+XAMPP,
+CodeIgniter,
+HTML, CSS,
+Javascript,
+PHP,
+dan MySQL
+
+Pengunjung, calon siswa kursus, administrator kursus, pengelola kursus
+Pengunjung: lihat web
+
+Calon siswa kursus: login, registrasi, bukti pendaftaran, informasi diterima/ditolak 
+
+administrator kursus: cek pendaftaran, cek berkas, memberi notifikasi diterima atau ditolak ke pendaftar
+
+ Pengelola kursus: laporan pendaftar per periode, laporan siswa per periode
+2
+Desain Aplikasi
+Sistem Pendaftaran
+Online
+Menggunakan
+Smartphone Untuk
+Meningkatkan Mutu
+Pelayanan pada
+Rumah Sakit
+Fuaida Nabyla
+dan Rito Cipta
+Sigitta
+Hariyono
+(2019)
+ WEB 
+mobile
+marvell app,
+dan mock up
+pendaftar, petugas pendaftaran RS
+Pendaftar (mobile): Login, registasi, pendaftaran, informasi nomor pendaftaran + klinik + waktu periksa + dokter + ruang periksa + waktu pendaftaran
+
+Petugas RS (web) : login, cek pendaftaran, mengirimkan notifikasi ke pendaftar
+3
+Sistem Pendaftaran Siswa Baru Berbasis Website Dan Whatsapp Gateway
+
+Aulia Saputri (2022)
+
+Web mobile
+PHP7, Javascript, MySQL, HTML5 CodeIgniter 3
+
+pendaftar, petugas tata usaha (TU), kepala sekolah
+Pendaftar (web)
+Login, daftar, upload berkas, mendapat notifikasi lewat WA (mobile)
+
+TU (web)
+Cek berkas, kirimkan pesan jika berkas tidak lengkap, kirimkan info diterima atau ditolak 
+
+Kepala sekolah: rekapitulasi pendaftar , siswa diterima, siswa ditolak
+
+Yang diusulkan:
+Implementasi Rest API Pada Pusat Informasi Mahasiswa Universitas Teknologi Yogyakarta
+
+
+Nama Mhsw
+
+Web Mobile
+
+XAMPP,
+CodeIgniter,
+HTML, CSS,
+Javascript,
+PHP,
+dan MySQL
+
+
+Mahasiswa UTY
+Biro Operasional (BO)
+
+BO (web) : mengisi informasi yang akan diupload ke web uty
+
+Mhs (web, mobile): melihat informasi yang di-upload dan melakukan reply
+
+Catatan : boleh menambahkan atau mengurangi nama kolom, yang penting bisa menjelaskan perbedaan antar peneliti
+ 
+
+
+        
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
